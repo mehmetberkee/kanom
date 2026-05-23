@@ -1,0 +1,179 @@
+--- PAGE 1 ---
+ FINAL SINAV FORMATI 
+     Öğrenciye yön veren açıklamalar eklenmiş 
+     Açık görev tanımları olan 
+     TURİNTİNH (intihal) kuralı eklenmiş 
+     Almanca–Türkçe profesyonel doküman 
+hazırdır      
+ 
+      FINAL SINAV PROJE FORMATI (OFFİZİEL / RESMİ) 
+Zweisprachig (Deutsch – Türkçe) 
+Ders / Modul: Sensoren und Intelligente Systeme (INF 608) 
+Sınav Türü: Final Projesi + Canlı Demo + Rapor 
+Toplam Puan: 100 (+15 Bonus) 
+ 
+     GENEL SINAV KURALLARI (ALLGEMEINE REGELN) 
+🇹🇷 Türkçe 
+• Bu çalışma bireysel veya grup projesi olarak yapılacaktır. 
+• Hazırlanan raporlar TURİNTİN sistemi üzerinden kontrol edilecektir. 
+• İntihal oranı %20’nin altında olmak zorundadır. 
+• %20 üzeri benzerlik durumunda proje geçersiz sayılır veya puan kesintisi uygulanır. 
+• Tüm kaynaklar APA / IEEE formatında belirtilmelidir. 
+🇩🇪 Deutsch 
+• Dieses Projekt wird als Einzel- oder Gruppenarbeit durchgeführt. 
+• Alle Berichte werden über Turnitin auf Plagiate geprüft. 
+• Die Ähnlichkeitsrate muss unter 20 % liegen. 
+• Über 20 % kann zur Ungültigkeit oder Punktabzug führen. 
+• Alle Quellen müssen korrekt zitiert werden. 
+ 
+        A. PROJE TANIMI VE SİSTEM TASARIMI (15 Puan) 
+(Projektbeschreibung & Systemdesign) 
+       Öğrenciden Beklenen / Erwartung: 
+     🇹🇷 
+• Çözmek istediğiniz problemi açıkça tanımlayın. 
+--- PAGE 2 ---
+• Sistemin ne yapacağını açıklayın. 
+• Uygulama alanını belirtin. 
+• Aşağıdaki blok diyagramı sizin proje sisteminize uyarlayın ve açıklayın. 
+     🇩🇪 
+• Definieren Sie das Problem klar. 
+• Beschreiben Sie die Funktion des Systems. 
+• Geben Sie das Anwendungsgebiet an. 
+• Passen Sie das Blockdiagramm an Ihr Projekt an und erklären Sie es. 
+      Zorunlu Diyagram: 
+Sensor → Raspberry Pi → MATLAB → Filter → Kalibration → Kontrolle → Ausgang 
+ 
+       B. DONANIM ENTEGRASYONU (20 Puan) 
+(Hardware Integration) 
+       Öğrenciden Beklenen: 
+     🇹🇷 
+• Sensörünüzün bağlantılarını detaylı şekilde açıklayın. 
+• Raspberry Pi pinlerini belirtin. 
+• Hangi haberleşme protokolünü kullandığınızı belirtin (SPI, I2C, GPIO). 
+• Analog ise ADC kullanımını açıklayın. 
+• Devre şemasını çizin. 
+     🇩🇪 
+• Beschreiben Sie die Sensorverkabelung detailliert. 
+• Geben Sie die Raspberry Pi Pins an. 
+• Erläutern Sie das verwendete Kommunikationsprotokoll. 
+• Erklären Sie ggf. den Einsatz eines ADC. 
+• Zeichnen Sie ein Schaltbild. 
+ 
+      C. MATLAB İLE VERİ TOPLAMA (15 Puan) 
+(Datenerfassung mit MATLAB) 
+       Öğrenciden Beklenen: 
+--- PAGE 3 ---
+     🇹🇷 
+• Raspberry Pi ile MATLAB bağlantısını kurun. 
+• Sensör verisini okuyun. 
+• Verileri sürekli (loop) halinde toplayın. 
+• Verileri grafik olarak gösterin. 
+     🇩🇪 
+• Stellen Sie eine Verbindung zwischen MATLAB und Raspberry Pi her. 
+• Lesen Sie die Sensordaten aus. 
+• Implementieren Sie eine kontinuierliche Datenerfassung. 
+• Visualisieren Sie die Daten grafisch. 
+ 
+        D. KALİBRASYON VE SİNYAL İŞLEME (20 Puan) 
+(Kalibrierung & Signalverarbeitung) 
+       Öğrenciden Beklenen: 
+     🇹🇷 
+• Sensörünüzü kalibre edin. 
+• Referans değerlerle karşılaştırma yapın. 
+• Kalibrasyon eğrisi oluşturun. 
+• Filtreleme uygulayın (moving average veya low-pass). 
+• Hata analizi yapın. 
+     🇩🇪 
+• Kalibrieren Sie Ihren Sensor. 
+• Vergleichen Sie mit Referenzwerten. 
+• Erstellen Sie eine Kalibrierkurve. 
+• Wenden Sie Filter an. 
+• Führen Sie eine Fehleranalyse durch. 
+ 
+          E. SİMULINK VE AKILLI KONTROL (20 Puan) 
+(Simulink & Intelligente Steuerung) 
+       Öğrenciden Beklenen: 
+--- PAGE 4 ---
+     🇹🇷 
+• Simulink modeli oluşturun. 
+• Hata (Error) hesaplayın. 
+• Fuzzy Logic Controller tasarlayın. 
+• İsterseniz PID de ekleyebilirsiniz. 
+• Sistemin nasıl çalıştığını açıklayın. 
+     🇩🇪 
+• Erstellen Sie ein Simulink-Modell. 
+• Berechnen Sie den Fehler. 
+• Implementieren Sie einen Fuzzy Controller. 
+• Optional: PID-Regler. 
+• Erklären Sie die Funktionsweise. 
+ 
+    F . GERÇEK ZAMANLI SİSTEM (10 Puan) 
+(Echtzeitsystem) 
+       Öğrenciden Beklenen: 
+     🇹🇷 
+• Sisteminizin gerçek zamanlı çalıştığını gösterin. 
+• PWM veya benzeri bir çıkış kontrolü uygulayın. 
+• Sistem tepkisini analiz edin. 
+     🇩🇪 
+• Zeigen Sie ein Echtzeitsystem. 
+• Implementieren Sie eine PWM-Steuerung. 
+• Analysieren Sie das Systemverhalten. 
+ 
+      G. GÖRSELLEŞTİRME (5 Puan) 
+(Visualisierung) 
+       Öğrenciden Beklenen: 
+     
+• MATLAB grafikleri ekleyin 
+--- PAGE 5 ---
+• Simulink scope görüntüsü verin 
+ 
+        H. SONUÇ VE TARTIŞMA (5 Puan) 
+(Ergebnisse & Diskussion) 
+       Öğrenciden Beklenen: 
+     🇹🇷 
+• Sistemin ne kadar doğru çalıştığını analiz edin. 
+• Karşılaşılan problemleri yazın. 
+• Sistemi nasıl geliştireceğinizi açıklayın. 
+     🇩🇪 
+• Bewerten Sie die Genauigkeit. 
+• Beschreiben Sie Probleme. 
+• Geben Sie Verbesserungen an. 
+ 
+       I. SUNUM VE DEMO (10 Puan) 
+(Präsentation & Demo) 
+       Öğrenciden Beklenen: 
+     
+• Çalışan sistemi canlı gösterin 
+• Kodunuzu açıklayın 
+• Sorulara cevap verin 
+ 
+    BONUS (+15 Puan) 
+• Gerçek zamanlı Simulink → +5 
+• PID + Fuzzy → +5 
+• AI / Machine Learning → +5 
+ 
+        PUAN DAĞILIMI 
+Bölüm Puan 
+A 15 
+--- PAGE 6 ---
+Bölüm Puan 
+B 20 
+C 15 
+D 20 
+E 20 
+F 10 
+G 5 
+H 5 
+I 10 
+Toplam 100 
+ 
+     SON NOT (WICHTIG / ÖNEMLİ) 
+🇹🇷 
+• Tüm proje kendi çalışmanız olmalıdır 
+• İnternetten alınan kodlar mutlaka belirtilmelidir 
+• Kopya/benzerlik yüksek olan raporlar değerlendirilmez 
+🇩🇪 
+• Die Arbeit muss eigenständig sein 
+• Fremde Inhalte müssen angegeben werden 
+• Plagiate führen zur Nichtbewertung 
+ 

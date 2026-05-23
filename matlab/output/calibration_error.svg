@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#111827">Raw vs Calibrated Error</text>
+<rect x="72" y="48" width="800" height="400" fill="#fbfdff" stroke="#d1d5db"/>
+<line x1="72.00" y1="48" x2="72.00" y2="448" stroke="#e5e7eb"/>
+<text x="72.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">2.2</text>
+<line x1="232.00" y1="48" x2="232.00" y2="448" stroke="#e5e7eb"/>
+<text x="232.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">42.9</text>
+<line x1="392.00" y1="48" x2="392.00" y2="448" stroke="#e5e7eb"/>
+<text x="392.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">83.6</text>
+<line x1="552.00" y1="48" x2="552.00" y2="448" stroke="#e5e7eb"/>
+<text x="552.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">124.4</text>
+<line x1="712.00" y1="48" x2="712.00" y2="448" stroke="#e5e7eb"/>
+<text x="712.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">165.1</text>
+<line x1="872.00" y1="48" x2="872.00" y2="448" stroke="#e5e7eb"/>
+<text x="872.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">205.8</text>
+<line x1="72" y1="448.00" x2="872" y2="448.00" stroke="#e5e7eb"/>
+<text x="62" y="452.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">-9.6</text>
+<line x1="72" y1="368.00" x2="872" y2="368.00" stroke="#e5e7eb"/>
+<text x="62" y="372.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">-5.8</text>
+<line x1="72" y1="288.00" x2="872" y2="288.00" stroke="#e5e7eb"/>
+<text x="62" y="292.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">-1.9</text>
+<line x1="72" y1="208.00" x2="872" y2="208.00" stroke="#e5e7eb"/>
+<text x="62" y="212.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">2</text>
+<line x1="72" y1="128.00" x2="872" y2="128.00" stroke="#e5e7eb"/>
+<text x="62" y="132.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">5.8</text>
+<line x1="72" y1="48.00" x2="872" y2="48.00" stroke="#e5e7eb"/>
+<text x="62" y="52.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">9.7</text>
+<line x1="72" y1="248.77" x2="872" y2="248.77" stroke="#1f2937" stroke-dasharray="7 5" stroke-width="1.4"/>
+<text x="864" y="241.77" text-anchor="end" font-family="Arial" font-size="12" fill="#1f2937">Zero</text>
+<polyline points="94.64,234.29 102.50,232.23 122.16,265.31 141.81,221.89 181.12,267.38 220.43,217.75 259.74,277.72 299.04,211.55 377.66,281.86 456.28,182.60 534.89,312.88 613.51,174.32 692.13,356.31 770.74,93.67 849.36,420.41" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="94.64" cy="234.29" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="102.50" cy="232.23" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="122.16" cy="265.31" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="141.81" cy="221.89" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="181.12" cy="267.38" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.43" cy="217.75" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="259.74" cy="277.72" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="299.04" cy="211.55" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="377.66" cy="281.86" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="456.28" cy="182.60" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="534.89" cy="312.88" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="613.51" cy="174.32" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="692.13" cy="356.31" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="770.74" cy="93.67" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="849.36" cy="420.41" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<polyline points="94.64,244.44 102.50,242.04 122.16,274.59 141.81,230.04 181.12,274.31 220.43,222.72 259.74,281.57 299.04,213.31 377.66,281.00 456.28,177.82 534.89,305.94 613.51,163.17 692.13,343.38 770.74,75.59 849.36,401.67" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="94.64" cy="244.44" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="102.50" cy="242.04" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="122.16" cy="274.59" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="141.81" cy="230.04" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="181.12" cy="274.31" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.43" cy="222.72" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="259.74" cy="281.57" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="299.04" cy="213.31" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="377.66" cy="281.00" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="456.28" cy="177.82" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="534.89" cy="305.94" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="613.51" cy="163.17" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="692.13" cy="343.38" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="770.74" cy="75.59" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="849.36" cy="401.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<line x1="84" y1="66" x2="112" y2="66" stroke="#d97706" stroke-width="3"/>
+<text x="120" y="70" font-family="Arial" font-size="13" fill="#111827">Raw error</text>
+<line x1="84" y1="88" x2="112" y2="88" stroke="#15803d" stroke-width="3"/>
+<text x="120" y="92" font-family="Arial" font-size="13" fill="#111827">Calibrated error</text>
+<text x="472.0" y="498" text-anchor="middle" font-family="Arial" font-size="14" fill="#111827">Reference distance (cm)</text>
+<text x="20" y="248.0" transform="rotate(-90 20 248.0)" text-anchor="middle" font-family="Arial" font-size="14" fill="#111827">Error (cm)</text>
+</svg>

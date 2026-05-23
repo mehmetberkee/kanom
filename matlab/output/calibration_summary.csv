@@ -1,0 +1,2 @@
+slope,intercept,raw_mae_cm,raw_rmse_cm,raw_max_abs_error_cm,calibrated_mae_cm,calibrated_rmse_cm,calibrated_max_abs_error_cm
+1.007634397,-0.556910197,2.78,3.644813667,8.3,2.714727175,3.612942846,8.374539295
