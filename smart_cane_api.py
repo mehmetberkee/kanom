@@ -43,7 +43,7 @@ latest_status = {
     "distance": None,
     "risk": "Unknown",
     "buzzer": "Off",
-    "cane": "MPU yok",
+    "cane": "MPU fehlt",
     "mpuAvailable": False,
     "timestamp": None,
 }
@@ -128,7 +128,7 @@ def get_cane_state(mpu_data):
     global fall_started_at
 
     if mpu_data is None:
-        return "MPU yok"
+        return "MPU fehlt"
 
     max_angle = max(abs(mpu_data["x_rotation"]), abs(mpu_data["y_rotation"]))
     now = time.time()
@@ -137,13 +137,13 @@ def get_cane_state(mpu_data):
         if fall_started_at is None:
             fall_started_at = now
         if now - fall_started_at >= FALL_TIME_LIMIT:
-            return "Dustu"
-        return "Egimli"
+            return "Gefallen"
+        return "Geneigt"
 
     fall_started_at = None
 
     if max_angle >= 45:
-        return "Egimli"
+        return "Geneigt"
     return "Normal"
 
 
@@ -207,7 +207,7 @@ def get_filtered_distance(sample_count=5):
 
 
 def derive_status(distance, cane_state):
-    if cane_state == "Dustu":
+    if cane_state == "Gefallen":
         return "Critical", "Continuous"
     if distance is None:
         return "Unknown", "Slow"
@@ -264,8 +264,8 @@ def sensor_loop():
                 }
             )
 
-        distance_label = "okunamadi" if distance is None else f"{distance:.1f} cm"
-        print(f"Mesafe: {distance_label} | Baston: {cane_state}", flush=True)
+        distance_label = "nicht gelesen" if distance is None else f"{distance:.1f} cm"
+        print(f"Abstand: {distance_label} | Stock: {cane_state}", flush=True)
 
         alert_buzzer(buzzer)
 

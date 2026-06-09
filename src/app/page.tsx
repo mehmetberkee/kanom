@@ -2,10 +2,10 @@
 
 import React from "react";
 
-type RiskLevel = "Dikkat" | "Tehlike" | "Kritik";
-type BuzzerMode = "Kapalı" | "Yavaş" | "Hızlı" | "Sürekli";
-type CaneStatus = "Normal" | "Eğildi" | "Düştü";
-type SensorState = "Aktif" | "Pasif" | "Opsiyonel";
+type RiskLevel = "Achtung" | "Gefahr" | "Kritisch";
+type BuzzerMode = "Aus" | "Langsam" | "Schnell" | "Kontinuierlich";
+type CaneStatus = "Normal" | "Geneigt" | "Gefallen";
+type SensorState = "Aktiv" | "Passiv" | "Optional";
 
 type SystemEvent = {
   id: number;
@@ -36,45 +36,45 @@ const HISTORY_LENGTH = 40;
 const SMART_CANE_API_URL = "/api/smart-cane";
 
 function deriveRisk(distance: number): RiskLevel {
-  if (distance <= 20) return "Kritik";
-  if (distance <= 40) return "Tehlike";
-  return "Dikkat";
+  if (distance <= 20) return "Kritisch";
+  if (distance <= 40) return "Gefahr";
+  return "Achtung";
 }
 
 function deriveBuzzer(distance: number): BuzzerMode {
-  if (distance <= 15) return "Sürekli";
-  if (distance <= 30) return "Hızlı";
-  if (distance <= 60) return "Yavaş";
-  return "Kapalı";
+  if (distance <= 15) return "Kontinuierlich";
+  if (distance <= 30) return "Schnell";
+  if (distance <= 60) return "Langsam";
+  return "Aus";
 }
 
 function riskTone(risk: RiskLevel): "info" | "warn" | "alert" {
-  if (risk === "Kritik") return "alert";
-  if (risk === "Tehlike") return "warn";
+  if (risk === "Kritisch") return "alert";
+  if (risk === "Gefahr") return "warn";
   return "info";
 }
 
 function riskColor(risk: RiskLevel): string {
-  if (risk === "Kritik") return "var(--alert)";
-  if (risk === "Tehlike") return "var(--warn)";
+  if (risk === "Kritisch") return "var(--alert)";
+  if (risk === "Gefahr") return "var(--warn)";
   return "var(--accent)";
 }
 
 function caneTone(cane: CaneStatus): "info" | "warn" | "alert" {
-  if (cane === "Düştü") return "alert";
-  if (cane === "Eğildi") return "warn";
+  if (cane === "Gefallen") return "alert";
+  if (cane === "Geneigt") return "warn";
   return "info";
 }
 
 function buzzerTone(buzzer: BuzzerMode): "info" | "warn" | "alert" {
-  if (buzzer === "Sürekli") return "alert";
-  if (buzzer === "Hızlı") return "warn";
-  if (buzzer === "Yavaş") return "info";
+  if (buzzer === "Kontinuierlich") return "alert";
+  if (buzzer === "Schnell") return "warn";
+  if (buzzer === "Langsam") return "info";
   return "info";
 }
 
 function nowLabel(): string {
-  return new Date().toLocaleTimeString("tr-TR", {
+  return new Date().toLocaleTimeString("de-DE", {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -85,10 +85,12 @@ function normalizeBuzzerMode(raw: unknown, distance: number): BuzzerMode {
   if (typeof raw !== "string") return deriveBuzzer(distance);
 
   const value = raw.toLowerCase();
-  if (value.includes("continuous")) return "Sürekli";
-  if (value.includes("fast")) return "Hızlı";
-  if (value.includes("slow")) return "Yavaş";
-  if (value.includes("off")) return "Kapalı";
+  if (value.includes("continuous") || value.includes("kontinuier") || value.includes("surekli")) {
+    return "Kontinuierlich";
+  }
+  if (value.includes("fast") || value.includes("schnell") || value.includes("hizli")) return "Schnell";
+  if (value.includes("slow") || value.includes("langsam") || value.includes("yavas")) return "Langsam";
+  if (value.includes("off") || value.includes("aus") || value.includes("kapali")) return "Aus";
 
   return deriveBuzzer(distance);
 }
@@ -97,8 +99,8 @@ function normalizeCaneStatus(raw: unknown): CaneStatus {
   if (typeof raw !== "string") return "Normal";
 
   const value = raw.toLowerCase();
-  if (value.includes("dustu") || value.includes("fall")) return "Düştü";
-  if (value.includes("egim") || value.includes("tilt")) return "Eğildi";
+  if (value.includes("dustu") || value.includes("fall") || value.includes("gefallen")) return "Gefallen";
+  if (value.includes("egim") || value.includes("tilt") || value.includes("geneigt")) return "Geneigt";
 
   return "Normal";
 }
@@ -119,10 +121,10 @@ export default function SmartCaneDashboard() {
   });
 
   const [events, setEvents] = React.useState<SystemEvent[]>([
-    { id: 1, time: nowLabel(), message: "Engel 25 cm mesafede algılandı", tone: "warn" },
-    { id: 2, time: nowLabel(), message: "Kritik uyarı aktif", tone: "alert" },
-    { id: 3, time: nowLabel(), message: "Baston düşme pozisyonunda", tone: "alert" },
-    { id: 4, time: nowLabel(), message: "Sistem başlatıldı, sensörler hazır", tone: "info" },
+    { id: 1, time: nowLabel(), message: "Hindernis in 25 cm Abstand erkannt", tone: "warn" },
+    { id: 2, time: nowLabel(), message: "Kritische Warnung aktiv", tone: "alert" },
+    { id: 3, time: nowLabel(), message: "Stock in Sturzposition", tone: "alert" },
+    { id: 4, time: nowLabel(), message: "System gestartet, Sensoren bereit", tone: "info" },
   ]);
 
   const [sensorOnline, setSensorOnline] = React.useState(false);
@@ -176,7 +178,7 @@ export default function SmartCaneDashboard() {
         const cane = normalizeCaneStatus(data.cane);
 
         if (!sensorOnlineRef.current) {
-          pushEvent("Raspberry Pi sensor servisine baglanildi", "info");
+          pushEvent("Mit Raspberry-Pi-Sensordienst verbunden", "info");
         }
         setSensorOnline(true);
 
@@ -191,7 +193,7 @@ export default function SmartCaneDashboard() {
         }
       } catch {
         if (sensorOnlineRef.current) {
-          pushEvent("Raspberry Pi sensor servisi baglantisi kesildi", "alert");
+          pushEvent("Verbindung zum Raspberry-Pi-Sensordienst getrennt", "alert");
         }
         setSensorOnline(false);
       }
@@ -209,20 +211,20 @@ export default function SmartCaneDashboard() {
   React.useEffect(() => {
     if (telemetry.risk !== prevRiskRef.current) {
       prevRiskRef.current = telemetry.risk;
-      if (telemetry.risk === "Kritik") {
-        pushEvent("Kritik uyarı aktif", "alert");
-      } else if (telemetry.risk === "Tehlike") {
-        pushEvent(`Engel ${telemetry.distance} cm mesafede algılandı`, "warn");
+      if (telemetry.risk === "Kritisch") {
+        pushEvent("Kritische Warnung aktiv", "alert");
+      } else if (telemetry.risk === "Gefahr") {
+        pushEvent(`Hindernis in ${telemetry.distance} cm Abstand erkannt`, "warn");
       }
     }
     if (telemetry.cane !== prevCaneRef.current) {
       prevCaneRef.current = telemetry.cane;
-      if (telemetry.cane === "Düştü") {
-        pushEvent("Baston düşme pozisyonunda", "alert");
-      } else if (telemetry.cane === "Eğildi") {
-        pushEvent("Baston eğik konumda algılandı", "warn");
+      if (telemetry.cane === "Gefallen") {
+        pushEvent("Stock in Sturzposition", "alert");
+      } else if (telemetry.cane === "Geneigt") {
+        pushEvent("Stock geneigt erkannt", "warn");
       } else {
-        pushEvent("Baston normal konuma döndü", "info");
+        pushEvent("Stock ist in die Normalposition zurueckgekehrt", "info");
       }
     }
   }, [telemetry.risk, telemetry.cane, telemetry.distance, pushEvent]);
@@ -306,20 +308,20 @@ function TopBar({ telemetry, sensorOnline }: { telemetry: Telemetry; sensorOnlin
         <div>
           <div className="pill pill-accent" style={{ marginBottom: 6 }}>
             <span className="live-dot" />
-            Canlı bağlantı · Raspberry Pi
+            Live-Verbindung · Raspberry Pi
           </div>
           <div className="serif" style={{ fontSize: 28, lineHeight: 1 }}>
-            Akıllı Baston İzleme
+            Smart-Cane-Ueberwachung
           </div>
           <div style={{ fontSize: 13, color: "var(--fg-mute)", marginTop: 4 }}>
-            Mesafe, denge ve uyarı sistemlerini gerçek zamanlı izleyin.
+            Abstand, Balance und Warnsysteme in Echtzeit ueberwachen.
           </div>
         </div>
       </div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <Chip tone={sensorOnline ? "info" : "alert"} label={sensorOnline ? "Sensör · Canlı" : "Sensör · Bekleniyor"} />
+        <Chip tone={sensorOnline ? "info" : "alert"} label={sensorOnline ? "Sensor · Live" : "Sensor · Wartet"} />
         <Chip tone={riskTone(telemetry.risk)} label={`Risk · ${telemetry.risk}`} />
-        <Chip tone={caneTone(telemetry.cane)} label={`Baston · ${telemetry.cane}`} />
+        <Chip tone={caneTone(telemetry.cane)} label={`Stock · ${telemetry.cane}`} />
         <Chip tone={buzzerTone(telemetry.buzzer)} label={`Buzzer · ${telemetry.buzzer}`} />
       </div>
     </div>
@@ -330,7 +332,7 @@ function LeftPanel({ telemetry }: { telemetry: Telemetry }) {
   return (
     <div style={{ display: "grid", gap: 14 }}>
       <Card>
-        <div className="sec-h">Anlık Mesafe</div>
+        <div className="sec-h">Aktueller Abstand</div>
         <div
           className="stat-num"
           style={{ fontSize: 44, lineHeight: 1, color: riskColor(telemetry.risk) }}
@@ -339,48 +341,48 @@ function LeftPanel({ telemetry }: { telemetry: Telemetry }) {
           <span style={{ fontSize: 18, marginLeft: 6, color: "var(--fg-mute)" }}>cm</span>
         </div>
         <div style={{ marginTop: 8, fontSize: 13, color: "var(--fg-mute)" }}>
-          HC-SR04 ultrasonik ölçüm
+          HC-SR04-Ultraschallmessung
         </div>
       </Card>
 
       <StatusBlock
-        label="Risk Seviyesi"
+        label="Risikostufe"
         value={telemetry.risk}
         tone={riskTone(telemetry.risk)}
         description={
-          telemetry.risk === "Kritik" ?
-             "Çok yakın engel. Hemen yön değiştirin."
-            : telemetry.risk === "Tehlike" ?
-               "Yakın engel. Dikkatli ilerleyin."
-              : "Açık alan, güvenli mesafe."
+          telemetry.risk === "Kritisch" ?
+             "Sehr nahes Hindernis. Sofort die Richtung aendern."
+            : telemetry.risk === "Gefahr" ?
+               "Nahes Hindernis. Vorsichtig weitergehen."
+              : "Freier Bereich, sicherer Abstand."
         }
       />
 
       <StatusBlock
-        label="Buzzer Durumu"
+        label="Buzzer-Status"
         value={telemetry.buzzer}
         tone={buzzerTone(telemetry.buzzer)}
         description={
-          telemetry.buzzer === "Sürekli" ?
-             "Engel çok yakın, kesintisiz alarm."
-            : telemetry.buzzer === "Hızlı" ?
-               "Engel yaklaşıyor, hızlı bip."
-              : telemetry.buzzer === "Yavaş" ?
-                 "Engel görüldü, yavaş bip."
-                : "Engel yok, alarm devre dışı."
+          telemetry.buzzer === "Kontinuierlich" ?
+             "Hindernis sehr nah, durchgehender Alarm."
+            : telemetry.buzzer === "Schnell" ?
+               "Hindernis kommt naeher, schneller Beep."
+              : telemetry.buzzer === "Langsam" ?
+                 "Hindernis erkannt, langsamer Beep."
+                : "Kein Hindernis, Alarm deaktiviert."
         }
       />
 
       <StatusBlock
-        label="Baston Durumu"
+        label="Stockstatus"
         value={telemetry.cane}
         tone={caneTone(telemetry.cane)}
         description={
-          telemetry.cane === "Düştü" ?
-             "MPU6050 düşme pozisyonu algıladı."
-            : telemetry.cane === "Eğildi" ?
-               "Baston eğik kullanılıyor."
-              : "Baston dik ve dengede."
+          telemetry.cane === "Gefallen" ?
+             "MPU6050 hat eine Sturzposition erkannt."
+            : telemetry.cane === "Geneigt" ?
+               "Der Stock wird geneigt verwendet."
+              : "Der Stock ist gerade und stabil."
         }
       />
     </div>
@@ -401,7 +403,7 @@ function CenterPanel({ telemetry }: { telemetry: Telemetry }) {
           }}
         >
           <div className="sec-h" style={{ margin: 0 }}>
-            Büyük Mesafe Göstergesi
+            Grosse Abstandsanzeige
           </div>
           <div className={`pill pill-${riskTone(telemetry.risk)}`}>
             <span className="pill-dot" /> {telemetry.risk}
@@ -421,18 +423,18 @@ function CenterPanel({ telemetry }: { telemetry: Telemetry }) {
             }}
           >
             <span>0 cm</span>
-            <span>Engel uzaklığı</span>
+            <span>Hindernisabstand</span>
             <span>150+ cm</span>
           </div>
           <RiskBar distance={telemetry.distance} ratio={ratio} />
           <div style={{ marginTop: 8, fontSize: 12, color: "var(--fg-mute)" }}>
-            Engel yaklaştıkça gösterge ve renk dinamik olarak değişir.
+            Wenn das Hindernis naeher kommt, aendern sich Anzeige und Farbe dynamisch.
           </div>
         </div>
       </Card>
 
       <Card>
-        <div className="sec-h">Yakınlık Görselleştirmesi</div>
+        <div className="sec-h">Naehevisualisierung</div>
         <ProximityVisual distance={telemetry.distance} risk={telemetry.risk} />
       </Card>
     </div>
@@ -446,10 +448,10 @@ function RightPanel({ sensorOnline }: { sensorOnline: boolean }) {
     state: SensorState;
     icon: React.ReactNode;
   }> = [
-    { name: "HC-SR04", role: "Ultrasonik mesafe sensörü", state: "Aktif", icon: <SonarIcon /> },
-    { name: "MPU6050", role: "İvme & jiroskop (denge)", state: "Aktif", icon: <ChipIcon /> },
-    { name: "Buzzer", role: "Sesli uyarı çıkışı", state: "Aktif", icon: <BellIcon /> },
-    { name: "Servo", role: "Yön/itki motoru", state: "Opsiyonel", icon: <GearIcon /> },
+    { name: "HC-SR04", role: "Ultraschall-Abstandssensor", state: "Aktiv", icon: <SonarIcon /> },
+    { name: "MPU6050", role: "Beschleunigung & Gyroskop (Balance)", state: "Aktiv", icon: <ChipIcon /> },
+    { name: "Buzzer", role: "Akustischer Warnausgang", state: "Aktiv", icon: <BellIcon /> },
+    { name: "Servo", role: "Richtungs-/Impulsmotor", state: "Optional", icon: <GearIcon /> },
   ];
 
   return (
@@ -463,10 +465,10 @@ function RightPanel({ sensorOnline }: { sensorOnline: boolean }) {
         }}
       >
         <div className="sec-h" style={{ margin: 0 }}>
-          Sensör Durumları
+          Sensorstatus
         </div>
         <div className={sensorOnline ? "pill pill-accent" : "pill pill-alert"}>
-          <span className="live-dot" /> {sensorOnline ? "3/4 Aktif" : "Bekleniyor"}
+          <span className="live-dot" /> {sensorOnline ? "3/4 Aktiv" : "Wartet"}
         </div>
       </div>
 
@@ -485,9 +487,9 @@ function RightPanel({ sensorOnline }: { sensorOnline: boolean }) {
           border: "1px solid var(--line-soft)",
         }}
       >
-        <div style={{ fontWeight: 600, marginBottom: 6, fontSize: 13 }}>Servo Hakkında</div>
+        <div style={{ fontWeight: 600, marginBottom: 6, fontSize: 13 }}>Zum Servo</div>
         <div style={{ fontSize: 12, color: "var(--fg-mute)", lineHeight: 1.5 }}>
-          Servo motor opsiyoneldir. Bağlandığında titreşim/yön uyarısı olarak entegre edilebilir.
+          Der Servomotor ist optional. Nach Anschluss kann er als Vibrations- oder Richtungswarnung integriert werden.
         </div>
       </div>
     </Card>
@@ -506,7 +508,7 @@ function SensorRow({
   icon: React.ReactNode;
 }) {
   const tone: "info" | "warn" | "alert" =
-    state === "Aktif" ? "info" : state === "Opsiyonel" ? "warn" : "alert";
+    state === "Aktiv" ? "info" : state === "Optional" ? "warn" : "alert";
 
   return (
     <div
@@ -712,7 +714,7 @@ function ProximityVisual({ distance, risk }: { distance: number; risk: RiskLevel
           color: "var(--fg-mute)",
         }}
       >
-        Engel · {distance} cm
+        Hindernis · {distance} cm
       </div>
       <div
         style={{
@@ -759,13 +761,13 @@ function MeasurementChart({ history, risk }: { history: number[]; risk: RiskLeve
         }}
       >
         <div className="sec-h" style={{ margin: 0 }}>
-          Son Ölçüm Grafiği
+          Letztes Messdiagramm
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          <MiniStat label="Anlık" value={`${Math.round(latest)} cm`} />
-          <MiniStat label="Ort." value={`${avg} cm`} />
+          <MiniStat label="Aktuell" value={`${Math.round(latest)} cm`} />
+          <MiniStat label="Mittel" value={`${avg} cm`} />
           <MiniStat label="Min" value={`${Math.round(min)} cm`} />
-          <MiniStat label="Maks" value={`${Math.round(maxVal)} cm`} />
+          <MiniStat label="Max" value={`${Math.round(maxVal)} cm`} />
         </div>
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ display: "block" }}>
@@ -808,9 +810,9 @@ function MeasurementChart({ history, risk }: { history: number[]; risk: RiskLeve
           marginTop: 6,
         }}
       >
-        <span>Eski</span>
-        <span>Zaman (1.5 sn aralık)</span>
-        <span>Şimdi</span>
+        <span>Alt</span>
+        <span>Zeit (1.5 s Intervall)</span>
+        <span>Jetzt</span>
       </div>
     </Card>
   );
@@ -849,10 +851,10 @@ function SystemEvents({ events }: { events: SystemEvent[] }) {
         }}
       >
         <div className="sec-h" style={{ margin: 0 }}>
-          Sistem Olayları
+          Systemereignisse
         </div>
         <div className="pill pill-info">
-          <span className="live-dot" /> Canlı log
+          <span className="live-dot" /> Live-Log
         </div>
       </div>
       <div style={{ display: "grid", gap: 8, maxHeight: 240, overflow: "auto", paddingRight: 4 }}>
@@ -1061,7 +1063,7 @@ type GeminiLiveResponse = {
 };
 
 function buildTelemetrySnapshot(t: Telemetry): string {
-  return `[DURUM] mesafe=${t.distance}cm | risk=${t.risk} | buzzer=${t.buzzer} | baston=${t.cane}`;
+  return `[STATUS] abstand=${t.distance}cm | risiko=${t.risk} | buzzer=${t.buzzer} | stock=${t.cane}`;
 }
 
 function AiAssistantPanel({
@@ -1150,7 +1152,7 @@ function AiAssistantPanel({
       setAudioLevel(0);
       setState("idle");
       if (notify) {
-        pushEvent("AI asistan oturumu kapatıldı", "info");
+        pushEvent("AI-Assistent-Sitzung beendet", "info");
       }
     },
     [pushEvent],
@@ -1199,7 +1201,7 @@ function AiAssistantPanel({
       const sessionRes = await fetch("/api/gemini-live", { method: "POST" });
       if (!sessionRes.ok) {
         const data = await sessionRes.json().catch(() => ({}));
-        throw new Error(data.error ?? "API yapılandırması alınamadı");
+        throw new Error(data.error ?? "API-Konfiguration konnte nicht gelesen werden");
       }
       const { apiKey, systemPrompt, model } = (await sessionRes.json()) as {
         apiKey: string;
@@ -1245,7 +1247,7 @@ function AiAssistantPanel({
       const setupTimeoutRef = { current: null as number | null };
 
       ws.onopen = () => {
-        console.log("[Gemini Live] WebSocket açıldı, setup gönderiliyor:", model);
+        console.log("[Gemini Live] WebSocket geoeffnet, Setup wird gesendet:", model);
         const snapshot = buildTelemetrySnapshot(telemetryRef.current);
         lastSnapshotRef.current = snapshot;
         const setup = {
@@ -1260,7 +1262,7 @@ function AiAssistantPanel({
             inputAudioTranscription: {},
             outputAudioTranscription: {},
             systemInstruction: {
-              parts: [{ text: `${systemPrompt}\n\nBaşlangıç durumu: ${snapshot}` }],
+              parts: [{ text: `${systemPrompt}\n\nStartstatus: ${snapshot}` }],
             },
           },
         };
@@ -1268,8 +1270,8 @@ function AiAssistantPanel({
 
         setupTimeoutRef.current = window.setTimeout(() => {
           if (setupCompleteRef.current) return;
-          console.warn(`[Gemini Live] Setup timeout — "${model}" yanıt vermedi`);
-          setError(`Model "${model}" 10 saniyede yanıt vermedi. Konsolu kontrol edin.`);
+          console.warn(`[Gemini Live] Setup timeout - "${model}" hat nicht geantwortet`);
+          setError(`Modell "${model}" hat innerhalb von 10 Sekunden nicht geantwortet. Konsole pruefen.`);
           setState("error");
           try { ws.close(); } catch {}
         }, 10000);
@@ -1295,7 +1297,7 @@ function AiAssistantPanel({
           console.log("[Gemini Live] ←", response);
 
           if (response.error) {
-            console.error("[Gemini Live] Sunucu hatası:", response.error);
+            console.error("[Gemini Live] Serverfehler:", response.error);
             const msg = response.error.message ?? JSON.stringify(response.error);
             setError(msg);
             setState("error");
@@ -1307,11 +1309,11 @@ function AiAssistantPanel({
               window.clearTimeout(setupTimeoutRef.current);
               setupTimeoutRef.current = null;
             }
-            console.log("[Gemini Live] Setup tamamlandı, model:", model);
+            console.log("[Gemini Live] Setup abgeschlossen, Modell:", model);
             setupCompleteRef.current = true;
             setState("listening");
-            pushEvent("AI asistan bağlandı, dinliyor", "info");
-            addLine("system", "Bağlandı. Mikrofona konuşabilirsiniz.");
+            pushEvent("AI-Assistent verbunden, hoert zu", "info");
+            addLine("system", "Verbunden. Sie koennen ins Mikrofon sprechen.");
             const greet = {
               clientContent: {
                 turns: [
@@ -1319,7 +1321,7 @@ function AiAssistantPanel({
                     role: "user",
                     parts: [
                       {
-                        text: "Merhaba, oturum başladı. Kısa bir selamla başla ve hazır olduğunu söyle.",
+                        text: "Hallo, die Sitzung hat begonnen. Begruesse mich kurz und sage, dass du bereit bist.",
                       },
                     ],
                   },
@@ -1359,12 +1361,12 @@ function AiAssistantPanel({
 
       ws.onerror = (ev) => {
         console.error("[Gemini Live] WS onerror:", ev);
-        setError("WebSocket bağlantı hatası (konsolu kontrol edin)");
+        setError("WebSocket-Verbindungsfehler (Konsole pruefen)");
         setState("error");
       };
 
       ws.onclose = (ev) => {
-        console.log(`[Gemini Live] WS kapandı code=${ev.code} reason="${ev.reason}"`);
+        console.log(`[Gemini Live] WS geschlossen code=${ev.code} reason="${ev.reason}"`);
         if (setupTimeoutRef.current !== null) {
           window.clearTimeout(setupTimeoutRef.current);
           setupTimeoutRef.current = null;
@@ -1377,7 +1379,7 @@ function AiAssistantPanel({
           wsRef.current = null;
         }
         if (!setupCompleteRef.current) {
-          const closeMessage = `Bağlantı setup tamamlanmadan kapandı (code=${ev.code}, reason="${ev.reason || "boş"}"). Model adı veya API anahtarı geçersiz olabilir.`;
+          const closeMessage = `Verbindung wurde vor Abschluss des Setups geschlossen (code=${ev.code}, reason="${ev.reason || "leer"}"). Modellname oder API-Schluessel koennte ungueltig sein.`;
           stopSession(false);
           setError(
             closeMessage,
@@ -1420,9 +1422,9 @@ function AiAssistantPanel({
           audioQueueRef.current = [];
           isPlayingRef.current = false;
           setAudioLevel(0);
-          setError(`AI asistan bağlantısı beklenmedik şekilde kapandı (code=${ev.code}, reason="${ev.reason || "boş"}").`);
+          setError(`AI-Assistent-Verbindung wurde unerwartet geschlossen (code=${ev.code}, reason="${ev.reason || "leer"}").`);
           setState("error");
-          pushEvent("AI asistan bağlantısı sonlandı", "info");
+          pushEvent("AI-Assistent-Verbindung beendet", "info");
         }
       };
 
@@ -1449,7 +1451,7 @@ function AiAssistantPanel({
       source.connect(processorRef.current);
       processorRef.current.connect(recCtx.destination);
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Bilinmeyen hata";
+      const message = err instanceof Error ? err.message : "Unbekannter Fehler";
       setError(message);
       setState("error");
       stopSession(false);
@@ -1467,7 +1469,7 @@ function AiAssistantPanel({
             turns: [
               {
                 role: "user",
-                parts: [{ text: `Anlık durum: ${snap}\nSoru: ${text}` }],
+                parts: [{ text: `Aktueller Zustand: ${snap}\nFrage: ${text}` }],
               },
             ],
             turnComplete: true,
@@ -1486,11 +1488,11 @@ function AiAssistantPanel({
   }, [stopSession]);
 
   const stateLabel: Record<AiConnectionState, { label: string; tone: "info" | "warn" | "alert" }> = {
-    idle: { label: "Pasif", tone: "info" },
-    connecting: { label: "Bağlanıyor…", tone: "warn" },
-    listening: { label: "Dinliyor", tone: "info" },
-    speaking: { label: "Konuşuyor", tone: "info" },
-    error: { label: "Hata", tone: "alert" },
+    idle: { label: "Passiv", tone: "info" },
+    connecting: { label: "Verbindet...", tone: "warn" },
+    listening: { label: "Hoert zu", tone: "info" },
+    speaking: { label: "Spricht", tone: "info" },
+    error: { label: "Fehler", tone: "alert" },
   };
 
   const active = state === "listening" || state === "speaking";
@@ -1524,16 +1526,16 @@ function AiAssistantPanel({
           </div>
           <div>
             <div className="serif" style={{ fontSize: 22, lineHeight: 1 }}>
-              AI Asistan · Gemini Live
+              AI-Assistent · Gemini Live
             </div>
             <div style={{ fontSize: 12, color: "var(--fg-mute)", marginTop: 4 }}>
-              Sesli sohbet ile baston durumunu sorgulayın, rapor alın.
+              Stockstatus per Sprachchat abfragen und Bericht erhalten.
             </div>
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <Chip tone={stateLabel[state].tone} label={`Durum · ${stateLabel[state].label}`} />
+          <Chip tone={stateLabel[state].tone} label={`Status · ${stateLabel[state].label}`} />
           {active ? (
             <button
               type="button"
@@ -1541,7 +1543,7 @@ function AiAssistantPanel({
               style={{ background: "var(--alert)", color: "white", borderColor: "var(--alert)" }}
               onClick={() => stopSession()}
             >
-              <StopIcon size={14} /> Oturumu Bitir
+              <StopIcon size={14} /> Sitzung beenden
             </button>
           ) : (
             <button
@@ -1551,7 +1553,7 @@ function AiAssistantPanel({
               disabled={connecting}
             >
               <MicIcon size={14} />
-              {connecting ? "Bağlanıyor…" : "Konuşmaya Başla"}
+              {connecting ? "Verbindet..." : "Gespraech starten"}
             </button>
           )}
         </div>
@@ -1580,7 +1582,7 @@ function AiAssistantPanel({
         >
           {transcript.length === 0 ? (
             <div style={{ color: "var(--fg-faint)", fontSize: 13, margin: "auto", textAlign: "center" }}>
-              Henüz mesaj yok. Konuşmaya başlayın ve &quot;Şu an durumum nasıl&quot; diye sorun.
+              Noch keine Nachricht. Starten Sie das Gespraech und fragen Sie &quot;Wie ist mein aktueller Zustand?&quot;.
             </div>
           ) : (
             transcript.map((line) => <TranscriptRow key={line.id} line={line} />)
@@ -1596,10 +1598,10 @@ function AiAssistantPanel({
               background: "var(--bg-sunk)",
             }}
           >
-            <div className="sec-h">Mikrofon Seviyesi</div>
+            <div className="sec-h">Mikrofonpegel</div>
             <AudioMeter level={audioLevel} active={state === "listening" || state === "speaking"} />
             <div style={{ fontSize: 11, color: "var(--fg-faint)", marginTop: 8 }}>
-              {state === "speaking" ? "AI yanıt veriyor…" : state === "listening" ? "Dinliyor" : "Bekliyor"}
+              {state === "speaking" ? "AI antwortet..." : state === "listening" ? "Hoert zu" : "Wartet"}
             </div>
           </div>
 
@@ -1611,21 +1613,21 @@ function AiAssistantPanel({
               background: "var(--bg-sunk)",
             }}
           >
-            <div className="sec-h">Hızlı Komutlar</div>
+            <div className="sec-h">Schnellbefehle</div>
             <div style={{ display: "grid", gap: 6 }}>
               <QuickAction
-                label="Anlık rapor ver"
-                onClick={() => sendQuickPrompt("Şu anki durumumu kısaca özetle.")}
+                label="Aktuellen Bericht geben"
+                onClick={() => sendQuickPrompt("Fasse meinen aktuellen Zustand kurz zusammen.")}
                 disabled={!active}
               />
               <QuickAction
-                label="Engel var mı"
-                onClick={() => sendQuickPrompt("Önümde engel var mı, ne kadar yakın")}
+                label="Gibt es ein Hindernis?"
+                onClick={() => sendQuickPrompt("Gibt es vor mir ein Hindernis und wie nah ist es?")}
                 disabled={!active}
               />
               <QuickAction
-                label="Sensörler nasıl"
-                onClick={() => sendQuickPrompt("Sensörlerin durumunu söyle.")}
+                label="Wie sind die Sensoren?"
+                onClick={() => sendQuickPrompt("Sage mir den Zustand der Sensoren.")}
                 disabled={!active}
               />
             </div>
@@ -1644,7 +1646,7 @@ function AiAssistantPanel({
             fontSize: 13,
           }}
         >
-          Hata: {error}
+          Fehler: {error}
         </div>
       )}
     </div>
@@ -1657,7 +1659,7 @@ function TranscriptRow({ line }: { line: TranscriptLine }) {
   const align = isUser ? "flex-end" : "flex-start";
   const bg = isSystem ? "transparent" : isUser ? "var(--info-soft)" : "var(--accent-soft)";
   const color = isSystem ? "var(--fg-faint)" : isUser ? "var(--info)" : "var(--accent-fg)";
-  const label = isUser ? "Siz" : isSystem ? "Sistem" : "Asistan";
+  const label = isUser ? "Sie" : isSystem ? "System" : "Assistent";
 
   return (
     <div style={{ display: "flex", justifyContent: align }}>

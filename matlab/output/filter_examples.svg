@@ -26,7 +26,6 @@
 <text x="62" y="132.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">163.9</text>
 <line x1="72" y1="48.00" x2="872" y2="48.00" stroke="#e5e7eb"/>
 <text x="62" y="52.00" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">206.3</text>
-<polyline points="94.64,420.41 148.55,416.46 202.46,410.05 256.37,396.67 310.27,381.97 364.18,358.61 418.09,345.23 472.00,320.36 525.91,289.08 579.82,242.35 633.73,216.53 687.63,166.22 741.54,145.12 795.45,83.50 849.36,75.59" fill="none" stroke="#5f6b7a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="94.64" cy="420.41" r="3.8" fill="#5f6b7a" stroke="#ffffff" stroke-width="1"/>
 <circle cx="148.55" cy="416.46" r="3.8" fill="#5f6b7a" stroke="#ffffff" stroke-width="1"/>
 <circle cx="202.46" cy="410.05" r="3.8" fill="#5f6b7a" stroke="#ffffff" stroke-width="1"/>
@@ -42,7 +41,7 @@
 <circle cx="741.54" cy="145.12" r="3.8" fill="#5f6b7a" stroke="#ffffff" stroke-width="1"/>
 <circle cx="795.45" cy="83.50" r="3.8" fill="#5f6b7a" stroke="#ffffff" stroke-width="1"/>
 <circle cx="849.36" cy="75.59" r="3.8" fill="#5f6b7a" stroke="#ffffff" stroke-width="1"/>
-<polyline points="94.64,418.44 148.55,415.64 202.46,407.73 256.37,396.23 310.27,379.08 364.18,361.94 418.09,341.40 472.00,318.22 525.91,283.93 579.82,249.32 633.73,208.37 687.63,175.96 741.54,131.61 795.45,101.40 849.36,79.54" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="94.64,420.41 148.55,416.46 202.46,410.05 256.37,396.67 310.27,381.97 364.18,358.61 418.09,345.23 472.00,320.36 525.91,289.08 579.82,242.35 633.73,216.53 687.63,166.22 741.54,145.12 795.45,83.50 849.36,75.59" fill="none" stroke="#5f6b7a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="94.64" cy="418.44" r="3.8" fill="#1f5fbf" stroke="#ffffff" stroke-width="1"/>
 <circle cx="148.55" cy="415.64" r="3.8" fill="#1f5fbf" stroke="#ffffff" stroke-width="1"/>
 <circle cx="202.46" cy="407.73" r="3.8" fill="#1f5fbf" stroke="#ffffff" stroke-width="1"/>
@@ -58,7 +57,7 @@
 <circle cx="741.54" cy="131.61" r="3.8" fill="#1f5fbf" stroke="#ffffff" stroke-width="1"/>
 <circle cx="795.45" cy="101.40" r="3.8" fill="#1f5fbf" stroke="#ffffff" stroke-width="1"/>
 <circle cx="849.36" cy="79.54" r="3.8" fill="#1f5fbf" stroke="#ffffff" stroke-width="1"/>
-<polyline points="94.64,420.41 148.55,419.03 202.46,415.89 256.37,409.16 310.27,399.65 364.18,385.28 418.09,371.26 472.00,353.45 525.91,330.92 579.82,299.92 633.73,270.73 687.63,234.15 741.54,202.99 795.45,161.17 849.36,131.22" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="94.64,418.44 148.55,415.64 202.46,407.73 256.37,396.23 310.27,379.08 364.18,361.94 418.09,341.40 472.00,318.22 525.91,283.93 579.82,249.32 633.73,208.37 687.63,175.96 741.54,131.61 795.45,101.40 849.36,79.54" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="94.64" cy="420.41" r="3.8" fill="#c2410c" stroke="#ffffff" stroke-width="1"/>
 <circle cx="148.55" cy="419.03" r="3.8" fill="#c2410c" stroke="#ffffff" stroke-width="1"/>
 <circle cx="202.46" cy="415.89" r="3.8" fill="#c2410c" stroke="#ffffff" stroke-width="1"/>
@@ -74,6 +73,7 @@
 <circle cx="741.54" cy="202.99" r="3.8" fill="#c2410c" stroke="#ffffff" stroke-width="1"/>
 <circle cx="795.45" cy="161.17" r="3.8" fill="#c2410c" stroke="#ffffff" stroke-width="1"/>
 <circle cx="849.36" cy="131.22" r="3.8" fill="#c2410c" stroke="#ffffff" stroke-width="1"/>
+<polyline points="94.64,420.41 148.55,419.03 202.46,415.89 256.37,409.16 310.27,399.65 364.18,385.28 418.09,371.26 472.00,353.45 525.91,330.92 579.82,299.92 633.73,270.73 687.63,234.15 741.54,202.99 795.45,161.17 849.36,131.22" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="84" y1="66" x2="112" y2="66" stroke="#5f6b7a" stroke-width="3"/>
 <text x="120" y="70" font-family="Arial" font-size="13" fill="#111827">Measured</text>
 <line x1="84" y1="88" x2="112" y2="88" stroke="#1f5fbf" stroke-width="3"/>

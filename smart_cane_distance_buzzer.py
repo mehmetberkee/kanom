@@ -49,16 +49,16 @@ def setup_mpu6050():
     global mpu_bus
 
     if smbus is None:
-        print("smbus kutuphanesi yok. MPU6050 devre disi.")
+        print("smbus-Bibliothek fehlt. MPU6050 ist deaktiviert.")
         return False
 
     try:
         mpu_bus = smbus.SMBus(1)
         mpu_bus.write_byte_data(MPU_ADDRESS, POWER_MGMT_1, 0)
-        print("MPU6050 aktif")
+        print("MPU6050 aktiv")
         return True
     except OSError:
-        print("MPU6050 bulunamadi. Mesafe + buzzer ile devam ediliyor.")
+        print("MPU6050 nicht gefunden. Abstand + Buzzer laufen weiter.")
         mpu_bus = None
         return False
 
@@ -124,7 +124,7 @@ def get_cane_state(mpu_data):
     global fall_started_at
 
     if mpu_data is None:
-        return "MPU yok"
+        return "MPU fehlt"
 
     x_angle = abs(mpu_data["x_rotation"])
     y_angle = abs(mpu_data["y_rotation"])
@@ -135,13 +135,13 @@ def get_cane_state(mpu_data):
         if fall_started_at is None:
             fall_started_at = now
         if now - fall_started_at >= FALL_TIME_LIMIT:
-            return "DUSTU"
-        return "Asiri egildi"
+            return "Gefallen"
+        return "Stark geneigt"
 
     fall_started_at = None
 
     if max_angle >= 45:
-        return "Egimli"
+        return "Geneigt"
     return "Normal"
 
 
@@ -204,19 +204,19 @@ def get_filtered_distance(sample_count=5):
 
 
 def alert_by_system_state(distance, cane_state):
-    if cane_state == "DUSTU":
-        print("Baston durumu: DUSTU - kritik alarm")
+    if cane_state == "Gefallen":
+        print("Stockstatus: Gefallen - kritischer Alarm")
         buzz(NOTES["C5"], 0.8)
         time.sleep(0.1)
         return
 
     if distance is None:
-        print(f"Mesafe okunamadi | Baston: {cane_state}")
+        print(f"Abstand nicht gelesen | Stock: {cane_state}")
         buzz(NOTES["C4"], 0.08)
         time.sleep(0.8)
         return
 
-    print(f"Mesafe: {distance:.1f} cm | Baston: {cane_state}")
+    print(f"Abstand: {distance:.1f} cm | Stock: {cane_state}")
 
     if distance > 80:
         GPIO.output(BUZZER_PIN, GPIO.LOW)
@@ -238,7 +238,7 @@ def alert_by_system_state(distance, cane_state):
 def main():
     setup_gpio()
     setup_mpu6050()
-    print("HC-SR04 mesafe sensoru + buzzer uyarisi")
+    print("HC-SR04-Abstandssensor + Buzzer-Warnung")
 
     try:
         while True:

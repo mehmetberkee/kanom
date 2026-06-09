@@ -53,7 +53,7 @@ def main():
             if distance is None:
                 print(status)
             else:
-                print(f"Mesafe: {distance} cm")
+                print(f"Abstand: {distance} cm")
             time.sleep(1)
 
     except KeyboardInterrupt:

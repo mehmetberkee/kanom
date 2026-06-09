@@ -1,29 +1,28 @@
-# Final Teslim Manifestosu
+# Finales Abgabe-Manifest
 
-Bu dosya, resmi final formatindaki her madde icin projede hangi dosyanin kanit olarak kullanilacagini gosterir.
+Diese Datei zeigt, welche Projektdateien als Nachweis fuer jeden Punkt des offiziellen finalen Formats verwendet werden.
 
-| Bolum | Puan | Teslim kaniti | Durum |
+| Abschnitt | Punkte | Abgabenachweis | Status |
 |---|---:|---|---|
-| A. Proje tanimi ve sistem tasarimi | 15 | `docs/report_tr_de.md`, blok diyagramlar | Eklendi |
-| B. Donanim entegrasyonu | 20 | `docs/hardware_integration.md`, `smart_cane_api.py` pinleri | Eklendi |
-| C. MATLAB ile veri toplama | 15 | `matlab/collect_smart_cane_data.m`, `matlab/README.md` | Eklendi |
-| D. Kalibrasyon ve sinyal isleme | 20 | `calibration/calibration_measurements.csv`, `matlab/analyze_calibration.m` | Eklendi |
-| E. Simulink ve akilli kontrol | 20 | `simulink/create_smart_cane_model.m`, `simulink/smart_cane_fuzzy_rules.md` | Eklendi |
-| F. Gercek zamanli sistem | 10 | `smart_cane_api.py`, `/api/smart-cane`, web dashboard | Eklendi |
-| G. Gorsellestirme | 5 | Web dashboard, MATLAB grafik ciktilari, Simulink Scope bloklari | Eklendi |
-| H. Sonuc ve tartisma | 5 | `docs/report_tr_de.md` H bolumu | Eklendi |
-| I. Sunum ve demo | 10 | `docs/demo_checklist.md` | Eklendi |
-| Bonus: gercek zamanli Simulink | +5 | `simulink/create_smart_cane_model.m` ile uretilen model | Hazirlik eklendi |
-| Bonus: PID + Fuzzy | +5 | Fuzzy branch + optional PID branch | Eklendi |
-| Bonus: AI / Machine Learning | +5 | Gemini Live dashboard paneli | Eklendi |
+| A. Projektbeschreibung und Systemdesign | 15 | `docs/report_tr_de.md`, Blockdiagramme | Ergaenzt |
+| B. Hardware-Integration | 20 | `docs/hardware_integration.md`, Pins in `smart_cane_api.py` | Ergaenzt |
+| C. Datenerfassung mit MATLAB | 15 | `matlab/collect_smart_cane_data.m`, `matlab/README.md` | Ergaenzt |
+| D. Kalibrierung und Signalverarbeitung | 20 | `calibration/calibration_measurements.csv`, `matlab/analyze_calibration.m` | Ergaenzt |
+| E. Simulink und intelligente Steuerung | 20 | `simulink/create_smart_cane_model.m`, `simulink/smart_cane_fuzzy_rules.md` | Ergaenzt |
+| F. Echtzeitsystem | 10 | `smart_cane_api.py`, `/api/smart-cane`, Web-Dashboard | Ergaenzt |
+| G. Visualisierung | 5 | Web-Dashboard, MATLAB-Diagramme, Simulink-Scope-Bloecke | Ergaenzt |
+| H. Ergebnisse und Diskussion | 5 | Abschnitt H in `docs/report_tr_de.md` | Ergaenzt |
+| I. Praesentation und Demo | 10 | `docs/demo_checklist.md` | Ergaenzt |
+| Bonus: Echtzeit-Simulink | +5 | Mit `simulink/create_smart_cane_model.m` erzeugtes Modell | Vorbereitung ergaenzt |
+| Bonus: PID + Fuzzy | +5 | Fuzzy-Zweig + optionaler PID-Zweig | Ergaenzt |
+| Bonus: AI / Machine Learning | +5 | Gemini-Live-Panel im Dashboard | Ergaenzt |
 
-## Demo Oncesi Uretilmesi Gereken Ciktilar
+## Vor der Demo zu erzeugende Ausgaben
 
-Bu repo gerekli scriptleri icerir; final dosyasina eklenecek ekran goruntuleri demo makinesinde uretilmelidir.
+Das Repository enthaelt die noetigen Skripte; die Screenshots fuer die finale Datei sollten auf dem Demo-Rechner erzeugt werden.
 
-1. MATLAB'da `matlab/collect_smart_cane_data.m` calistirilip canli mesafe grafigi ekran goruntusu alin.
-2. MATLAB'da `matlab/analyze_calibration.m` calistirilip `matlab/output/calibration_curve.png`, `calibration_error.png` ve `filter_examples.png` rapora eklen.
-3. MATLAB/Simulink'te `simulink/create_smart_cane_model.m` calistirilip uretilen `SmartCaneControl.slx` modeli ve Scope ekranlari rapora eklen.
-4. Gercek devre fotografi ve HC-SR04 ECHO seviye dusurme baglantisi rapora eklen.
-5. Web dashboard acikken engel yaklastirma, uzaklastirma ve baston egme/dusme senaryolari canli gosterilir.
-
+1. In MATLAB `matlab/collect_smart_cane_data.m` ausfuehren und einen Screenshot des Live-Abstandsdiagramms erstellen.
+2. In MATLAB `matlab/analyze_calibration.m` ausfuehren und `matlab/output/calibration_curve.png`, `calibration_error.png` und `filter_examples.png` in den Bericht einfuegen.
+3. In MATLAB/Simulink `simulink/create_smart_cane_model.m` ausfuehren und das erzeugte Modell `SmartCaneControl.slx` sowie Scope-Screenshots in den Bericht einfuegen.
+4. Ein Foto der realen Schaltung und der Pegelanpassung fuer die HC-SR04-ECHO-Leitung in den Bericht einfuegen.
+5. Im Web-Dashboard die Szenarien Hindernis naeher bringen, entfernen sowie Stock neigen/stuerzen live zeigen.

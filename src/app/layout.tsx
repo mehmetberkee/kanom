@@ -19,8 +19,8 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Akıllı Baston · İzleme Paneli",
-  description: "HC-SR04 ve MPU6050 tabanlı akıllı baston için gerçek zamanlı izleme arayüzü",
+  title: "Smart Cane · Ueberwachungspanel",
+  description: "Echtzeit-Ueberwachungsoberflaeche fuer einen HC-SR04- und MPU6050-basierten Smart Cane",
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="tr"
+      lang="de"
       className={`${inter.variable} ${jetBrainsMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

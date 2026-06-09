@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="450.0" y="28" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#111827">Manual Sensor Test Risk State</text>
+<text x="450.0" y="28" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#111827">Manual Sensor Test Risk State with Dropouts</text>
 <rect x="72" y="48" width="800" height="400" fill="#fbfdff" stroke="#d1d5db"/>
 <line x1="72.00" y1="48" x2="72.00" y2="448" stroke="#e5e7eb"/>
 <text x="72.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">-1.2</text>
@@ -22,7 +22,6 @@
 <text x="62" y="196.44" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">Danger</text>
 <line x1="72" y1="81.33" x2="872" y2="81.33" stroke="#e5e7eb"/>
 <text x="62" y="85.33" text-anchor="end" font-family="Arial" font-size="12" fill="#4b5563">Critical</text>
-<polyline points="94.64,414.67 104.19,414.67 113.75,414.67 123.30,414.67 132.86,414.67 142.41,414.67 151.96,414.67 161.52,414.67 171.07,414.67 180.62,414.67 190.18,414.67 199.73,414.67 209.28,414.67 218.84,414.67 228.39,414.67 237.94,414.67 247.50,414.67 257.05,414.67 266.60,414.67 276.16,414.67 285.71,414.67 295.26,414.67 304.82,303.56 314.37,303.56 323.92,303.56 333.48,303.56 343.03,303.56 352.58,303.56 362.14,303.56 371.69,303.56 381.24,303.56 390.80,303.56 400.35,303.56 409.90,303.56 419.46,303.56 429.01,303.56 438.56,303.56 448.12,303.56 457.67,303.56 467.22,303.56 476.78,192.44 486.33,192.44 495.88,192.44 505.44,192.44 514.99,192.44 524.54,192.44 534.10,192.44 543.65,192.44 553.20,81.33 562.76,81.33 572.31,81.33 581.86,81.33 591.42,81.33 600.97,81.33 610.52,81.33 620.08,81.33 629.63,81.33 639.18,81.33 648.74,81.33 658.29,192.44 667.84,192.44 677.40,192.44 686.95,192.44 696.50,303.56 706.06,303.56 715.61,303.56 725.16,303.56 734.72,303.56 744.27,303.56 753.82,303.56 763.38,414.67 772.93,414.67 782.48,414.67 792.04,414.67 801.59,414.67 811.14,303.56 820.70,303.56 830.25,414.67 839.81,414.67 849.36,414.67" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="94.64" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="104.19" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="113.75" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
@@ -41,8 +40,7 @@
 <circle cx="237.94" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="247.50" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="257.05" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="266.60" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="276.16" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<polyline points="94.64,414.67 104.19,414.67 113.75,414.67 123.30,414.67 132.86,414.67 142.41,414.67 151.96,414.67 161.52,414.67 171.07,414.67 180.62,414.67 190.18,414.67 199.73,414.67 209.28,414.67 218.84,414.67 228.39,414.67 237.94,414.67 247.50,414.67 257.05,414.67" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="285.71" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="295.26" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="304.82" cy="303.56" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
@@ -83,8 +81,7 @@
 <circle cx="639.18" cy="81.33" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="648.74" cy="81.33" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="658.29" cy="192.44" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="667.84" cy="192.44" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="677.40" cy="192.44" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<polyline points="285.71,414.67 295.26,414.67 304.82,303.56 314.37,303.56 323.92,303.56 333.48,303.56 343.03,303.56 352.58,303.56 362.14,303.56 371.69,303.56 381.24,303.56 390.80,303.56 400.35,303.56 409.90,303.56 419.46,303.56 429.01,303.56 438.56,303.56 448.12,303.56 457.67,303.56 467.22,303.56 476.78,192.44 486.33,192.44 495.88,192.44 505.44,192.44 514.99,192.44 524.54,192.44 534.10,192.44 543.65,192.44 553.20,81.33 562.76,81.33 572.31,81.33 581.86,81.33 591.42,81.33 600.97,81.33 610.52,81.33 620.08,81.33 629.63,81.33 639.18,81.33 648.74,81.33 658.29,192.44" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="686.95" cy="192.44" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="696.50" cy="303.56" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="706.06" cy="303.56" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
@@ -103,6 +100,7 @@
 <circle cx="830.25" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="839.81" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
 <circle cx="849.36" cy="414.67" r="3.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<polyline points="686.95,192.44 696.50,303.56 706.06,303.56 715.61,303.56 725.16,303.56 734.72,303.56 744.27,303.56 753.82,303.56 763.38,414.67 772.93,414.67 782.48,414.67 792.04,414.67 801.59,414.67 811.14,303.56 820.70,303.56 830.25,414.67 839.81,414.67 849.36,414.67" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="84" y1="66" x2="112" y2="66" stroke="#15803d" stroke-width="3"/>
 <text x="120" y="70" font-family="Arial" font-size="13" fill="#111827">Risk</text>
 <text x="472.0" y="498" text-anchor="middle" font-family="Arial" font-size="14" fill="#111827">Time (s)</text>

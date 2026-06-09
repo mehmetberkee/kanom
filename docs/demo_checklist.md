@@ -1,104 +1,104 @@
-# Canli Demo Checklist / Live Demo Checklist
+# Live-Demo-Checkliste
 
-Bu liste final sunumunda akilli baston sistemini kontrollu ve tekrarlanabilir sekilde gostermek icindir.
+Diese Liste dient dazu, das Smart-Cane-System in der finalen Praesentation kontrolliert und wiederholbar zu zeigen.
 
-## 1. Demo Oncesi Hazirlik
+## 1. Vorbereitung vor der Demo
 
-- [ ] Raspberry Pi acildi ve ayni aga baglandi.
-- [ ] HC-SR04 baglantilari kontrol edildi: TRIG GPIO23, ECHO GPIO24.
-- [ ] ECHO hattinda 5V -> 3.3V gerilim bolucu veya level shifter kullanildigi kontrol edildi.
-- [ ] MPU6050 I2C baglantilari kontrol edildi: SDA GPIO2, SCL GPIO3, adres `0x68`.
-- [ ] Buzzer GPIO4 ve GND baglantisi kontrol edildi.
-- [ ] Raspberry Pi'da I2C etkinlestirildi.
-- [ ] `i2cdetect -y 1` ile `0x68` goruldu.
-- [ ] Web dashboard'u calistiracak bilgisayar Raspberry Pi API adresine erisebiliyor.
-- [ ] Opsiyonel AI demo icin `.env.local` icinde `GEMINI_API_KEY` veya `GOOGLE_API_KEY` var.
+- [ ] Raspberry Pi eingeschaltet und mit demselben Netzwerk verbunden.
+- [ ] HC-SR04-Verbindungen geprueft: TRIG GPIO23, ECHO GPIO24.
+- [ ] Geprueft, dass auf der ECHO-Leitung ein 5V -> 3.3V Spannungsteiler oder Level-Shifter verwendet wird.
+- [ ] MPU6050-I2C-Verbindungen geprueft: SDA GPIO2, SCL GPIO3, Adresse `0x68`.
+- [ ] Buzzer-Verbindung an GPIO4 und GND geprueft.
+- [ ] I2C auf dem Raspberry Pi aktiviert.
+- [ ] Mit `i2cdetect -y 1` die Adresse `0x68` gesehen.
+- [ ] Der Computer fuer das Web-Dashboard kann die Raspberry-Pi-API erreichen.
+- [ ] Fuer die optionale AI-Demo ist in `.env.local` `GEMINI_API_KEY` oder `GOOGLE_API_KEY` vorhanden.
 
-## 2. Servisleri Baslatma
+## 2. Dienste starten
 
-- [ ] Raspberry Pi uzerinde sensor API baslatildi:
+- [ ] Sensor-API auf dem Raspberry Pi gestartet:
 
 ```bash
 python smart_cane_api.py
 ```
 
-- [ ] Terminalde su mesaja benzer cikti goruldu:
+- [ ] Im Terminal wurde eine Ausgabe wie diese gesehen:
 
 ```text
 Smart cane API running at http://0.0.0.0:5050/status
 ```
 
-- [ ] Baska bir cihazdan veya ayni Pi'dan status endpoint'i test edildi:
+- [ ] Status-Endpunkt von einem anderen Geraet oder vom Pi selbst getestet:
 
 ```bash
 curl http://<raspberry-pi-ip>:5050/status
 ```
 
-- [ ] Web dashboard baslatildi:
+- [ ] Web-Dashboard gestartet:
 
 ```bash
 npm run dev
 ```
 
-- [ ] Browser'da dashboard acildi:
+- [ ] Dashboard im Browser geoeffnet:
 
 ```text
 http://localhost:3000
 ```
 
-## 3. Temel Sistem Demo Akisi
+## 3. Grundlegender System-Demoablauf
 
-- [ ] Dashboard'da anlik mesafe, risk, buzzer ve baston durumu alanlari gosterildi.
-- [ ] Engel 100 cm civarina kondu; sistemin guvenli/dusuk risk durumunda oldugu gosterildi.
-- [ ] Engel 60-80 cm araligina getirildi; yavas uyari veya dikkat seviyesi gosterildi.
-- [ ] Engel 20-40 cm araligina getirildi; tehlike/hizli buzzer durumu gosterildi.
-- [ ] Engel 10-20 cm araligina getirildi; kritik risk gosterildi.
-- [ ] Engel 10 cm altina getirildi; surekli veya cok yogun alarm gosterildi.
-- [ ] Engel kaldirildi; sistemin tekrar daha dusuk risk durumuna dondugu gosterildi.
+- [ ] Im Dashboard wurden aktueller Abstand, Risiko, Buzzer und Stockstatus gezeigt.
+- [ ] Hindernis ca. 100 cm entfernt platziert; sicherer bzw. niedriger Risikozustand gezeigt.
+- [ ] Hindernis auf 60-80 cm gebracht; langsame Warnung oder Aufmerksamkeitsstufe gezeigt.
+- [ ] Hindernis auf 20-40 cm gebracht; Gefahr bzw. schneller Buzzer gezeigt.
+- [ ] Hindernis auf 10-20 cm gebracht; kritisches Risiko gezeigt.
+- [ ] Hindernis unter 10 cm gebracht; kontinuierlicher oder sehr dichter Alarm gezeigt.
+- [ ] Hindernis entfernt; Rueckkehr zu niedrigerem Risiko gezeigt.
 
-## 4. MPU6050 Denge ve Dusme Demo Akisi
+## 4. MPU6050-Demo fuer Balance und Sturz
 
-- [ ] Baston dik tutuldu; dashboard'da baston durumu normal gosterildi.
-- [ ] Baston yaklasik 45 derece egildi; egimli durum gosterildi.
-- [ ] Baston 70 derece uzeri egimde 3 saniyeden fazla tutuldu; dusme/kritik durum gosterildi.
-- [ ] Baston tekrar dik konuma getirildi; durumun normale dondugu gosterildi.
+- [ ] Stock gerade gehalten; im Dashboard wurde der Status normal gezeigt.
+- [ ] Stock ungefaehr 45 Grad geneigt; geneigter Zustand gezeigt.
+- [ ] Stock ueber 70 Grad laenger als 3 Sekunden geneigt; Sturz bzw. kritischer Zustand gezeigt.
+- [ ] Stock wieder gerade gehalten; Rueckkehr zum Normalzustand gezeigt.
 
-## 5. Kod Aciklama Sirasi
+## 5. Reihenfolge fuer die Code-Erklaerung
 
-- [ ] `smart_cane_api.py` icinde pin sabitleri aciklandi:
+- [ ] In `smart_cane_api.py` die Pin-Konstanten erklaert:
   - `TRIG_PIN = 23`
   - `ECHO_PIN = 24`
   - `BUZZER_PIN = 4`
   - `MPU_ADDRESS = 0x68`
-- [ ] `measure_distance_cm()` fonksiyonunda HC-SR04 zamanlama mantigi aciklandi.
-- [ ] `get_filtered_distance()` fonksiyonunda 5 ornekli moving average aciklandi.
-- [ ] `read_mpu6050()` ve aci hesaplama fonksiyonlari aciklandi.
-- [ ] `derive_status()` fonksiyonunda risk ve buzzer karar kurallari aciklandi.
-- [ ] `/status` endpoint'inin JSON ciktisi aciklandi.
-- [ ] Web dashboard'un `/api/smart-cane` uzerinden Raspberry Pi API'sini okudugu aciklandi.
+- [ ] In `measure_distance_cm()` die Zeitmesslogik des HC-SR04 erklaert.
+- [ ] In `get_filtered_distance()` den Moving Average mit 5 Messwerten erklaert.
+- [ ] `read_mpu6050()` und die Winkelberechnungsfunktionen erklaert.
+- [ ] In `derive_status()` die Entscheidungsregeln fuer Risiko und Buzzer erklaert.
+- [ ] JSON-Ausgabe des Endpunkts `/status` erklaert.
+- [ ] Erklaert, dass das Web-Dashboard die Raspberry-Pi-API ueber `/api/smart-cane` liest.
 
-## 6. Opsiyonel Gemini Live AI Bonus Demo
+## 6. Optionale Gemini-Live-AI-Bonusdemo
 
-- [ ] Dashboard'da AI Asistan paneli gosterildi.
-- [ ] Mikrofon izni verildi.
-- [ ] "Konusmaya Basla" butonuna basildi.
-- [ ] "Su an durumum nasil?" sorusu soruldu.
-- [ ] Asistanin mesafe, risk, buzzer ve baston durumunu kisa cevapla ozetledigi gosterildi.
-- [ ] "Engel var mi?" hizli komutu denendi.
-- [ ] API anahtari yoksa bu kisim opsiyonel bonus olarak anlatilip gecildi.
+- [ ] AI-Assistent-Panel im Dashboard gezeigt.
+- [ ] Mikrofonberechtigung erteilt.
+- [ ] Button "Gespraech starten" gedrueckt.
+- [ ] Frage "Wie ist mein aktueller Zustand?" gestellt.
+- [ ] Der Assistent fasst Abstand, Risiko, Buzzer und Stockstatus kurz zusammen.
+- [ ] Schnellbefehl "Gibt es ein Hindernis?" getestet.
+- [ ] Falls kein API-Schluessel vorhanden ist, diesen Teil als optionalen Bonus erklaert und uebersprungen.
 
-## 7. Soru-Cevap Icin Hazir Notlar
+## 7. Vorbereitete Notizen fuer Fragen und Antworten
 
-- [ ] Neden ADC yok? Sensorler dijitaldir: HC-SR04 zamanlama sinyali, MPU6050 I2C kullanir.
-- [ ] Neden ECHO icin level shifter gerekir? Raspberry Pi GPIO girisleri 3.3V toleranslidir; HC-SR04 ECHO 5V uretir.
-- [ ] Filtreleme ne ise yarar? Tekil ultrasonik okuma hatalarini azaltir.
-- [ ] Dusme nasil algilanir? MPU6050 acisi 70 derece uzerinde 3 saniye kalirsa kritik dusme kabul edilir.
-- [ ] Gercek zamanli cikis nedir? Buzzer olcum dongusunde aninda guncellenir, dashboard her saniye veri ceker.
+- [ ] Warum kein ADC? Die Sensoren sind digital: HC-SR04 nutzt Zeitmesssignale, MPU6050 nutzt I2C.
+- [ ] Warum braucht ECHO einen Level-Shifter? Raspberry-Pi-GPIO-Eingaenge sind 3.3V-tolerant; HC-SR04-ECHO liefert 5V.
+- [ ] Was bringt Filterung? Sie reduziert einzelne fehlerhafte Ultraschallmessungen.
+- [ ] Wie wird ein Sturz erkannt? Wenn der MPU6050-Winkel laenger als 3 Sekunden ueber 70 Grad liegt, wird ein kritischer Sturz angenommen.
+- [ ] Was ist der Echtzeitausgang? Der Buzzer wird in der Messschleife sofort aktualisiert, das Dashboard ruft jede Sekunde Daten ab.
 
-## 8. Demo Sonu Kapatma
+## 8. Abschalten nach der Demo
 
-- [ ] Web dashboard durduruldu.
-- [ ] Raspberry Pi sensor servisi `Ctrl+C` ile kapatildi.
-- [ ] Buzzer'in sustugu kontrol edildi.
-- [ ] GPIO cleanup calistigi ve pinlerin serbest kaldigi kontrol edildi.
-- [ ] Donanim enerjisi kesildi.
+- [ ] Web-Dashboard gestoppt.
+- [ ] Raspberry-Pi-Sensordienst mit `Ctrl+C` beendet.
+- [ ] Geprueft, dass der Buzzer stumm ist.
+- [ ] Geprueft, dass GPIO-Cleanup ausgefuehrt wurde und die Pins freigegeben sind.
+- [ ] Hardware-Stromversorgung getrennt.

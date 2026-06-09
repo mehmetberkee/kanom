@@ -62,15 +62,22 @@ def realistic_distance(sample):
 def cane_state(sample):
     phase = sample % PROFILE_LENGTH
     if 72 <= phase <= 87:
-        return "Egimli"
+        return "Geneigt"
     return "Normal"
+
+
+def measurement_available(sample):
+    phase = sample % PROFILE_LENGTH
+    return phase not in (18, 19, 60, 61)
 
 
 STARTED_AT = time.time()
 
 
 def derive_state(distance, cane):
-    if cane == "Dustu":
+    if distance is None:
+        return "Unknown", "Slow"
+    if cane == "Gefallen":
         return "Critical", "Continuous"
     if distance <= 10:
         return "Critical", "Continuous"
@@ -86,12 +93,12 @@ def derive_state(distance, cane):
 def current_payload():
     elapsed = time.time() - STARTED_AT
     sample = int(elapsed * 2)
-    distance = realistic_distance(sample)
     cane = cane_state(sample)
+    distance = realistic_distance(sample) if measurement_available(sample) else None
     risk, buzzer = derive_state(distance, cane)
 
     return {
-        "ok": True,
+        "ok": distance is not None,
         "distance": distance,
         "risk": risk,
         "buzzer": buzzer,

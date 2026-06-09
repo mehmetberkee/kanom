@@ -1,77 +1,77 @@
-# Donanim Entegrasyonu / Hardware Integration
+# Hardware-Integration
 
-Bu dokuman akilli baston projesinin Raspberry Pi, HC-SR04, MPU6050 ve buzzer baglantilarini aciklar. Pin numaralari kodla uyumlu olarak BCM GPIO numaralaridir.
+Dieses Dokument beschreibt die Verdrahtung des Smart-Cane-Projekts mit Raspberry Pi, HC-SR04, MPU6050 und Buzzer. Die Pin-Nummern entsprechen den BCM-GPIO-Nummern im Code.
 
-## Pin Tablosu
+## Pin-Tabelle
 
-| Modul | Sinyal | Raspberry Pi pini | BCM GPIO | Protokol / tip | Not |
+| Modul | Signal | Raspberry-Pi-Pin | BCM GPIO | Protokoll / Typ | Hinweis |
 |---|---:|---:|---:|---|---|
-| HC-SR04 | VCC | 5V | - | Besleme | Sensor 5V ile beslenir. |
-| HC-SR04 | GND | GND | - | Toprak | Raspberry Pi ile ortak GND gerekir. |
-| HC-SR04 | TRIG | Pin 16 | GPIO23 | Dijital cikis | Raspberry Pi 10 us tetikleme sinyali verir. |
-| HC-SR04 | ECHO | Pin 18 | GPIO24 | Dijital giris | 5V ECHO sinyali 3.3V'a bolucu/level shifter ile dusurulmelidir. |
-| MPU6050 | VCC | 3.3V veya modul destekliyorsa 5V | - | Besleme | Cogu GY-521 modul 3.3V/5V destekler; kart etiketini kontrol edin. |
-| MPU6050 | GND | GND | - | Toprak | Ortak GND gerekir. |
-| MPU6050 | SDA | Pin 3 | GPIO2 / SDA1 | I2C | Varsayilan I2C veri hatti. |
-| MPU6050 | SCL | Pin 5 | GPIO3 / SCL1 | I2C | Varsayilan I2C saat hatti. |
-| Buzzer | + | Pin 7 | GPIO4 | Dijital cikis / PWM benzeri | Kod frekans uretip bip ritmini belirler. |
-| Buzzer | - | GND | - | Toprak | Aktif buzzer ise dogrudan, pasif buzzer ise uygun surme devresi tercih edilir. |
+| HC-SR04 | VCC | 5V | - | Versorgung | Der Sensor wird mit 5V versorgt. |
+| HC-SR04 | GND | GND | - | Masse | Gemeinsame Masse mit dem Raspberry Pi ist erforderlich. |
+| HC-SR04 | TRIG | Pin 16 | GPIO23 | Digitaler Ausgang | Der Raspberry Pi sendet einen Triggerimpuls von ca. 10 us. |
+| HC-SR04 | ECHO | Pin 18 | GPIO24 | Digitaler Eingang | Das 5V-ECHO-Signal muss per Spannungsteiler oder Level-Shifter auf 3,3V reduziert werden. |
+| MPU6050 | VCC | 3.3V oder, falls vom Modul unterstuetzt, 5V | - | Versorgung | Viele GY-521-Module unterstuetzen 3.3V/5V; das Modul-Label pruefen. |
+| MPU6050 | GND | GND | - | Masse | Gemeinsame Masse ist erforderlich. |
+| MPU6050 | SDA | Pin 3 | GPIO2 / SDA1 | I2C | Standard-Datenleitung I2C-1. |
+| MPU6050 | SCL | Pin 5 | GPIO3 / SCL1 | I2C | Standard-Taktleitung I2C-1. |
+| Buzzer | + | Pin 7 | GPIO4 | Digitaler Ausgang / PWM-aehnlich | Der Code erzeugt Frequenz und Beep-Rhythmus. |
+| Buzzer | - | GND | - | Masse | Aktiver Buzzer direkt moeglich; bei passivem Buzzer ist eine geeignete Treiberstufe empfohlen. |
 
-## Kullanilan Protokoller
+## Verwendete Protokolle
 
-### HC-SR04: GPIO zamanlama
+### HC-SR04: GPIO-Zeitmessung
 
-HC-SR04 klasik seri/I2C/SPI protokolu kullanmaz. Raspberry Pi, `TRIG` pinine yaklasik 10 mikrosaniyelik HIGH darbesi gonderir. Sensor, `ECHO` pinini ses dalgasinin gidis-donus suresi kadar HIGH tutar. Kod bu sureyi olcer ve mesafeyi santimetreye cevirir:
+Der HC-SR04 verwendet kein klassisches serielles, I2C- oder SPI-Protokoll. Der Raspberry Pi sendet einen HIGH-Impuls von ca. 10 Mikrosekunden an `TRIG`. Der Sensor haelt `ECHO` fuer die Laufzeit des Schallsignals HIGH. Der Code misst diese Zeit und rechnet sie in Zentimeter um:
 
 ```text
-mesafe_cm = pulse_duration * 17150
+distance_cm = pulse_duration * 17150
 ```
 
-`17150`, ses hizinin gidis-donus mesafesine gore santimetre/saniye cinsinden yarilanmis katsayisidir.
+`17150` ist der auf Hin- und Rueckweg bezogene halbe Schallgeschwindigkeitsfaktor in Zentimeter pro Sekunde.
 
 ### MPU6050: I2C
 
-MPU6050 I2C uzerinden okunur. Varsayilan adres `0x68`'dir. Raspberry Pi'da I2C-1 hatti kullanilir:
+Der MPU6050 wird ueber I2C gelesen. Die Standardadresse ist `0x68`. Auf dem Raspberry Pi wird I2C-1 verwendet:
 
 - SDA: GPIO2
 - SCL: GPIO3
-- Adres: `0x68`
-- Baslatma register'i: `POWER_MGMT_1` / `0x6B`
-- Ivme register'lari: `0x3B`, `0x3D`, `0x3F`
-- Jiroskop register'lari: `0x43`, `0x45`, `0x47`
+- Adresse: `0x68`
+- Startregister: `POWER_MGMT_1` / `0x6B`
+- Beschleunigungsregister: `0x3B`, `0x3D`, `0x3F`
+- Gyroskopregister: `0x43`, `0x45`, `0x47`
 
-### Buzzer: Dijital cikis
+### Buzzer: Digitaler Ausgang
 
-Buzzer GPIO4 uzerinden kontrol edilir. Kod, pini hizli HIGH/LOW yaparak frekans uretir. Alarm seviyesi mesafe ve baston durumuna gore degisir:
+Der Buzzer wird ueber GPIO4 gesteuert. Der Code schaltet den Pin schnell HIGH/LOW und erzeugt dadurch eine Frequenz. Die Warnstufe haengt von Abstand und Stockstatus ab:
 
-| Durum | Buzzer modu | Anlam |
+| Zustand | Buzzer-Modus | Bedeutung |
 |---|---|---|
-| Mesafe > 80 cm | Off | Guvenli veya engel yok |
-| 40-80 cm | Slow | Uzak engel |
-| 20-40 cm | Fast | Yakin engel |
-| 10-20 cm | Fast / Critical | Kritik yakinlik |
-| <= 10 cm veya dusme | Continuous | Kritik alarm |
+| Abstand > 80 cm | Off | Sicher oder kein Hindernis |
+| 40-80 cm | Slow | Entferntes Hindernis |
+| 20-40 cm | Fast | Nahes Hindernis |
+| 10-20 cm | Fast / Critical | Kritische Naehe |
+| <= 10 cm oder Sturz | Continuous | Kritischer Alarm |
 
-## ADC Kullanilmama Aciklamasi
+## Erklaerung: Kein ADC erforderlich
 
-Bu projede ADC kullanilmaz. Sebepler:
+In diesem Projekt wird kein ADC verwendet. Gruende:
 
-- HC-SR04 analog gerilim uretmez; TRIG/ECHO dijital zamanlama sinyalleriyle calisir.
-- MPU6050 analog cikis vermez; ivme ve jiroskop verileri I2C uzerinden dijital register olarak okunur.
-- Buzzer sensor degil cikistir; GPIO uzerinden dijital olarak surulur.
-- Raspberry Pi'nin dahili ADC'si yoktur, fakat bu proje analog sensor kullanmadigi icin MCP3008 gibi harici ADC gerekli degildir.
+- Der HC-SR04 erzeugt keine analoge Spannung; er arbeitet mit digitalen TRIG/ECHO-Zeitmesssignalen.
+- Der MPU6050 gibt keine analogen Signale aus; Beschleunigungs- und Gyroskopdaten werden digital aus I2C-Registern gelesen.
+- Der Buzzer ist kein Sensor, sondern ein digital angesteuerter Ausgang.
+- Der Raspberry Pi besitzt keinen internen ADC, aber da kein analoger Sensor verwendet wird, ist kein externer ADC wie MCP3008 erforderlich.
 
-## Devre Semasi
+## Schaltbild
 
 ```mermaid
 flowchart LR
     Pi["Raspberry Pi"]
     Power5["5V"]
     Power33["3.3V"]
-    GND["GND ortak toprak"]
-    HCSR["HC-SR04 Ultrasonik Sensor"]
-    Divider["Gerilim bolucu / level shifter\n5V ECHO -> 3.3V"]
-    MPU["MPU6050 IMU\nI2C adres 0x68"]
+    GND["Gemeinsame Masse"]
+    HCSR["HC-SR04 Ultraschallsensor"]
+    Divider["Spannungsteiler / Level-Shifter\n5V ECHO -> 3.3V"]
+    MPU["MPU6050 IMU\nI2C-Adresse 0x68"]
     Buzzer["Buzzer"]
 
     Power5 -->|"VCC"| HCSR
@@ -89,11 +89,11 @@ flowchart LR
     Buzzer -->|"GND"| GND
 ```
 
-## Entegrasyon Kontrol Noktalari
+## Integrationskontrollen
 
-- Raspberry Pi'da I2C arayuzu etkin olmalidir.
-- `i2cdetect -y 1` komutu MPU6050 icin `0x68` adresini gostermelidir.
-- HC-SR04 ECHO hatti Raspberry Pi'ya dogrudan 5V vermemelidir.
-- Tum moduller ayni GND hattini paylasmalidir.
-- Buzzer cok akim cekiyorsa transistorlu surucu ve diyot/direnc korumasi kullanilmalidir.
-- Sensor kablolari gevsekse olcumde `None`, `Unknown` veya ani sicramalar gorulebilir.
+- Die I2C-Schnittstelle muss auf dem Raspberry Pi aktiviert sein.
+- `i2cdetect -y 1` muss fuer den MPU6050 die Adresse `0x68` anzeigen.
+- Die HC-SR04-ECHO-Leitung darf den Raspberry-Pi-Eingang nicht direkt mit 5V belasten.
+- Alle Module muessen dieselbe Masseleitung teilen.
+- Wenn der Buzzer zu viel Strom zieht, sollte eine Transistor-Treiberstufe mit Schutzbeschaltung verwendet werden.
+- Lockere Sensorkabel koennen zu `None`, `Unknown` oder sprunghaften Messwerten fuehren.

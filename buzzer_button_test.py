@@ -59,16 +59,16 @@ def main():
 
     try:
         while True:
-            alert_pattern("Uzak engel: yavas uyari", NOTES["C4"], 0.15, 0.8, 3)
+            alert_pattern("Entferntes Hindernis: langsame Warnung", NOTES["C4"], 0.15, 0.8, 3)
             time.sleep(1)
 
-            alert_pattern("Orta mesafe: orta uyari", NOTES["E4"], 0.15, 0.35, 5)
+            alert_pattern("Mittlerer Abstand: mittlere Warnung", NOTES["E4"], 0.15, 0.35, 5)
             time.sleep(1)
 
-            alert_pattern("Yakin engel: hizli uyari", NOTES["G4"], 0.12, 0.12, 8)
+            alert_pattern("Nahes Hindernis: schnelle Warnung", NOTES["G4"], 0.12, 0.12, 8)
             time.sleep(1)
 
-            alert_pattern("Cok yakin engel: kritik uyari", NOTES["C5"], 0.6, 0.15, 3)
+            alert_pattern("Sehr nahes Hindernis: kritische Warnung", NOTES["C5"], 0.6, 0.15, 3)
             time.sleep(2)
 
     except KeyboardInterrupt:
